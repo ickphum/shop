@@ -27,10 +27,20 @@ export default function Admin() {
   );
 }
 
+/** An eye, struck through while the password is visible. */
+const EyeIcon = ({ off }) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+    {off && <path d="M4 4l16 16" />}
+  </svg>
+);
+
 function Login() {
   const dispatch = useDispatch();
   const [login, { isLoading, error }] = useAdminLoginMutation();
   const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
     const r = await login(password);
@@ -40,7 +50,16 @@ function Login() {
   return (
     <form className="admin-form login" onSubmit={submit}>
       <h2>Admin login</h2>
-      <label>Password<input type="password" value={password} autoFocus autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} /></label>
+      <div className="field">
+        <label htmlFor="admin-password">Password</label>
+        <div className="password">
+          <input id="admin-password" type={show ? 'text' : 'password'} value={password} autoFocus autoComplete="current-password"
+            autoCapitalize="none" spellCheck={false} onChange={(e) => setPassword(e.target.value)} />
+          <button type="button" onClick={() => setShow((s) => !s)} aria-label="View password" aria-pressed={show} title={show ? 'Hide password' : 'View password'}>
+            <EyeIcon off={show} />
+          </button>
+        </div>
+      </div>
       {error && <p className="error">{error.data?.error ?? 'Could not reach the server'}</p>}
       <button className="primary" disabled={isLoading || !password}>Log in</button>
     </form>
