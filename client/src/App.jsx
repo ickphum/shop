@@ -7,7 +7,7 @@ import CartPage from './components/CartPage.jsx';
 import Admin from './components/admin/Admin.jsx';
 import { selectCartCount } from './features/cart/cartSlice.js';
 
-export const SITE_NAME = 'Print Shop'; // TODO: set the real shop name
+export const SITE_NAME = 'Charmaine Macdonald – Prints';
 
 export default function App() {
   const count = useSelector(selectCartCount);
@@ -15,17 +15,19 @@ export default function App() {
     <>
       <header className="site-header">
         <Link to="/" className="brand">{SITE_NAME}</Link>
-        <Link to="/cart" className="cart-link">Cart{count > 0 && <span className="badge">{count}</span>}</Link>
+        <nav className="header-links" aria-label="Site">
+          <a href="/">Main site</a>
+          <Link to="/cart" className="cart-link">Cart{count > 0 && <span className="badge">{count}</span>}</Link>
+        </nav>
       </header>
       <CategoryNav />
       <main>
         <Routes>
-          <Route path="/" element={<CatalogueView />} />
-          <Route path="/shop/*" element={<CatalogueView />} />
           <Route path="/product/:slug" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/admin/*" element={<Admin />} />
-          <Route path="*" element={<p className="notice">Page not found.</p>} />
+          {/* Everything else is a category path: /shop/<section>/<group>/<series> (the router's basename is /shop). */}
+          <Route path="*" element={<CatalogueView />} />
         </Routes>
       </main>
     </>

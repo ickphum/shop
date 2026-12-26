@@ -6,7 +6,7 @@ main { max-width:1200px; margin:0 auto; padding:1.5rem 1rem 4rem; }
 .muted { color:var(--muted); } .notice { padding:2rem 1rem; text-align:center; }
 .site-header { display:flex; justify-content:space-between; align-items:center; padding:1rem; max-width:1200px; margin:0 auto; }
 .brand { font-size:1.4rem; font-weight:600; text-decoration:none; letter-spacing:.02em; }
-.cart-link { text-decoration:none; } .badge { background:var(--accent); color:#fff; border-radius:99px; padding:0 .5em; margin-left:.4em; font-size:.8rem; }
+.header-links { display:flex; gap:1.25rem; white-space:nowrap; } .header-links a { text-decoration:none; } .badge { background:var(--accent); color:#fff; border-radius:99px; padding:0 .5em; margin-left:.4em; font-size:.8rem; }
 .category-nav { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#fff; }
 .category-nav ul { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; list-style:none; margin:0 auto; padding:.5rem 1rem; max-width:1200px; }
 .category-nav .level-2 { background:#f4f2ee; } .category-nav .level-3 { background:#ebe8e2; }
@@ -26,7 +26,8 @@ main { max-width:1200px; margin:0 auto; padding:1.5rem 1rem 4rem; }
 .price { font-size:1.4rem; margin:.25rem 0 1rem; } .short, .description { white-space:pre-line; }
 dl { display:grid; grid-template-columns:max-content 1fr; gap:.25rem 1rem; } dt { color:var(--muted); } dd { margin:0; }
 .crumbs { color:var(--muted); font-size:.9rem; }
-button.primary { background:var(--accent); color:#fff; border:0; padding:.7rem 1.5rem; font-size:1rem; cursor:pointer; }
+button.primary, a.primary { background:var(--accent); color:#fff; border:0; padding:.7rem 1.5rem; font-size:1rem; cursor:pointer; }
+a.primary { display:inline-block; text-decoration:none; }
 button.primary:disabled { opacity:.5; cursor:not-allowed; } button.link { background:none; border:0; text-decoration:underline; cursor:pointer; color:var(--muted); }
 .tag-inline { color:var(--muted); font-style:italic; }
 table.cart { width:100%; border-collapse:collapse; margin:1rem 0 2rem; } .cart td { padding:.75rem .5rem; border-bottom:1px solid var(--line); vertical-align:middle; }

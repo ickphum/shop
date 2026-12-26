@@ -16,6 +16,14 @@ const pool = mysql.createPool({ ...config.db, charset: 'utf8mb4', waitForConnect
 const app = express();
 app.disable('x-powered-by');
 
+// Passenger may or may not strip the mount path before the request gets here, so strip it if it is still there.
+app.use((req, res, next) => {
+    const { basePath } = config;
+    if (basePath && (req.url === basePath || req.url.startsWith(`${basePath}/`) || req.url.startsWith(`${basePath}?`)))
+        req.url = req.url.slice(basePath.length).replace(/^(?!\/)/, '/');
+    next();
+});
+
 const IMG_RE = /\.(jpe?g|png|webp)$/i;
 const natural = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -23,7 +31,7 @@ const natural = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 function productImages(id) {
     try {
         return readdirSync(path.join(config.imagesDir, String(id))).filter((f) => IMG_RE.test(f)).sort(natural.compare)
-            .map((f) => `/images/products/${id}/${f}`);
+            .map((f) => `${config.basePath}/images/products/${id}/${f}`);
     } catch { return []; }
 }
 

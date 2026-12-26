@@ -3,6 +3,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { removeItem, setQty, selectCartTotal } from '../features/cart/cartSlice.js';
 import { formatPrice } from '../format.js';
 
+const ORDER_EMAIL = 'info@charmainemacdonald.com';
+
+/** A mailto: link with the cart contents filled in; ordering is by email until checkout is built. */
+function orderLink(items, total) {
+    const shop = window.location.origin + import.meta.env.BASE_URL;
+    const lines = items.map((i) => `${i.qty} x ${i.name} (${formatPrice(i.priceAud)} each)\n${shop}product/${i.slug}`);
+    const body = ['I would like to order:', '', ...lines, '', `Total (excl. tax, excl. shipping): ${formatPrice(total)}`, '', 'Delivery address:', ''].join('\r\n');
+    return `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent('Print order')}&body=${encodeURIComponent(body)}`;
+}
+
 export default function CartPage() {
     const items = useSelector((s) => s.cart.items);
     const total = useSelector(selectCartTotal);
@@ -28,7 +38,11 @@ export default function CartPage() {
                 </tbody>
                 <tfoot><tr><td colSpan="3">Total (excl. tax, excl. shipping)</td><td colSpan="2"><strong>{formatPrice(total)}</strong></td></tr></tfoot>
             </table>
-            <button className="primary" disabled title="Checkout and payment are not built yet">Checkout (coming soon)</button>
+            <p><a className="primary" href={orderLink(items, total)}>Order by email</a></p>
+            <p className="muted">
+                If the button doesn’t open your email program, send the print titles and your delivery address to {ORDER_EMAIL}.
+                I will reply to organise payment and delivery.
+            </p>
         </>
     );
 }

@@ -1,10 +1,10 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { useGetCategoriesQuery, resolveCategoryChain } from '../features/catalogue/catalogueApi.js';
 
-/** Current category path from the URL: /shop/a/b/c -> 'a/b/c'. Product pages keep no category selected. */
+/** Current category path from the URL: /a/b/c -> 'a/b/c' (relative to the basename). Other pages keep no category selected. */
 export const useCategoryPath = () => {
     const { pathname } = useLocation();
-    return pathname.startsWith('/shop/') ? decodeURIComponent(pathname.slice('/shop/'.length)).replace(/\/$/, '') : '';
+    return /^\/(product|cart|admin)(\/|$)/.test(pathname) ? '' : decodeURIComponent(pathname).replace(/^\/|\/$/g, '');
 };
 
 function Row({ nodes, className }) {
@@ -13,7 +13,7 @@ function Row({ nodes, className }) {
             <ul>
                 {nodes.map((n) => (
                     <li key={n.id}>
-                        <NavLink to={`/shop/${n.path}`}>{n.name} <small>({n.count})</small></NavLink>
+                        <NavLink to={`/${n.path}`}>{n.name} <small>({n.count})</small></NavLink>
                     </li>
                 ))}
             </ul>

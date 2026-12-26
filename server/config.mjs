@@ -17,6 +17,8 @@ const env = process.env;
 export default {
   logFile: env.LOG_FILE || path.join(here, 'error.log'),
   port: Number(env.PORT) || 3000, // Passenger supplies PORT/a socket itself on cPanel
+  // URL path the app is mounted at; must match `base` in client/vite.config.js.
+  basePath: (env.BASE_PATH ?? '/shop').replace(/\/+$/, ''),
   db: {
     host: env.DB_HOST || 'localhost',
     port: Number(env.DB_PORT) || 3306,

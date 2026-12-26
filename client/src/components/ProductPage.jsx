@@ -19,7 +19,7 @@ export default function ProductPage() {
   if (error) return <p className="notice">Sorry, this work could not be loaded.</p>;
   if (isLoading) return <p className="notice">Loading…</p>;
 
-  const crumbs = p.categoryPath.map((c, i) => ({ ...c, to: '/shop/' + p.categoryPath.slice(0, i + 1).map((x) => x.slug).join('/') }));
+  const crumbs = p.categoryPath.map((c, i) => ({ ...c, to: '/' + p.categoryPath.slice(0, i + 1).map((x) => x.slug).join('/') }));
   const add = () => dispatch(addItem({ id: p.id, slug: p.slug, name: p.name, priceAud: p.priceAud, image: p.images[0] ?? null, max: p.quantity }));
   const edition = [
     p.editionSize && `Limited edition of ${p.editionSize}`,
