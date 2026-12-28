@@ -28,8 +28,17 @@ export default function CartPage() {
                             <td className="cart-img">{i.image && <img src={i.image} alt="" />}</td>
                             <td><Link to={`/product/${i.slug}`}>{i.name}</Link></td>
                             <td>
-                                <input type="number" min="1" max={i.max} value={i.qty} aria-label={`Quantity for ${i.name}`}
-                                    onChange={(e) => dispatch(setQty({ id: i.id, qty: Number(e.target.value) || 1 }))} />
+                                <div className="qty">
+                                    <button type="button" aria-label={`Decrease quantity of ${i.name}`} disabled={i.qty <= 1}
+                                        onClick={() => dispatch(setQty({ id: i.id, qty: i.qty - 1 }))}>−</button>
+                                    <input type="number" min="1" max={i.max} value={i.qty} aria-label={`Quantity for ${i.name}`}
+                                        onChange={(e) => dispatch(setQty({ id: i.id, qty: Number(e.target.value) || 1 }))} />
+                                    {/* The tooltip is on the wrapper because disabled buttons don't reliably show their own. */}
+                                    <span title={i.qty >= i.max ? 'No more of this item are available' : undefined}>
+                                        <button type="button" aria-label={`Increase quantity of ${i.name}`} disabled={i.qty >= i.max}
+                                            onClick={() => dispatch(setQty({ id: i.id, qty: i.qty + 1 }))}>+</button>
+                                    </span>
+                                </div>
                             </td>
                             <td>{formatPrice(i.priceAud * i.qty)}</td>
                             <td><button className="link" onClick={() => dispatch(removeItem(i.id))}>Remove</button></td>
@@ -40,9 +49,15 @@ export default function CartPage() {
             </table>
             <p><a className="primary" href={orderLink(items, total)}>Order by email</a></p>
             <p className="muted">
-                If the button doesn’t open your email program, send the print titles and your delivery address to {ORDER_EMAIL}.
-                I will reply to organise payment and delivery.
+                When ordering by email, please specify delivery address.
             </p>
+            <p className="muted">
+                If the button doesn’t open your email program, please send a screenshot of the cart and your delivery address to {ORDER_EMAIL}.
+            </p>
+            <p className="muted">
+                I will reply to organise payment via Bank Transfer, PayPal or Pay ID.
+            </p>
+
         </>
     );
 }
